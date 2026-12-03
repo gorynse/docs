@@ -23,6 +23,8 @@ The calendar shows three kinds of events:
 
 Click any day to see its entries in the side panel. Click an active or completed event to open the work order detail.
 
+A recurring visit shows on every date it's due. If the series has an end date or a set number of visits, it stops showing after the last one.
+
 <Frame caption="The Schedule calendar — purple events are scheduled visits, blue are active, green are completed washes">
   ![Mobile Wash Schedule calendar](/images/mobile-wash/schedule-calendar.png)
 </Frame>
@@ -30,6 +32,18 @@ Click any day to see its entries in the side panel. Click an active or completed
 <Note>
   Pending requests you've submitted appear on **Work Orders**, not on the Schedule calendar — they show up here once they're active. If a recurring visit you expect isn't on the calendar, it likely hasn't been dispatched — contact your account team.
 </Note>
+
+### Upcoming
+
+The **Upcoming** panel lists every scheduled wash date in the next two weeks, soonest first (up to eight). A visit that repeats more than once in that window gets a line for each date. Click one to jump to that day and see the schedule details.
+
+Each scheduled visit has a label that says how often it repeats, for example:
+
+- **Weekly on Mon, Thu** or **Every 2 weeks on Tue**
+- **Every weekday** (Monday to Friday)
+- **Monthly on the second Tuesday**
+- **Daily** or **Annually**
+- **…, until 2027-03-31** or **…, 13 times** when the series has an end
 
 ## Work Orders
 
@@ -50,7 +64,7 @@ Click any day to see its entries in the side panel. Click an active or completed
 | Requested Address | Where the crew was asked to go. A one-off address is marked **Address override**. |
 | Amount | The order total, once it's priced. |
 
-You can **Delete** a request while it's still `Requested` and hasn't been invoiced. You'll be asked to confirm, and it can't be undone.
+To cancel a request, contact your account team.
 
 To request a wash, click **Request work order** — see [Requesting a wash](/mobile-wash/requesting-a-wash).
 
@@ -60,8 +74,10 @@ Click any work order — from Work Orders or Schedule — to see:
 
 - **Where it stands.** The status and a plain-language message. A pending request also shows its progress: **Request submitted → Vendor assignment → Service scheduling → Active**.
 - **Request details.** Work order number, who requested it, your preferred date window and arrival time, purchase order, facility, services, service address, and vendor (**—** until one is assigned). Once active, it adds the scheduled date and an **Estimated arrival**.
-- **Results.** Completed orders show the completion date and each vehicle serviced, with its service, **Price**, and **Amount** — the figures on your invoice.
+- **Purchase order and notes.** You can change both right here. Edit the **Purchase order** or **Notes** box, then click **Save**. Leave a box empty to clear it.
+- **Results.** Completed orders show the completion date and each vehicle serviced, with its service and **Amount** — the figures on your invoice. The **Amount** total for all the vehicles on the order shows next to the list.
 - **Pictures.** If photos were added, click any thumbnail to page through them full size, each labeled with its vehicle. To see one vehicle's photos, click the icon in its **Pictures** column.
+- **FleetClean pictures.** If the wash was done through FleetClean, its photos show in their own section below the pictures, with a count. When there are more than eight, click the gallery button to show them all, grouped by folder (for example, before and after). Click any photo to view it full size. If you see "FleetClean photos have not been downloaded yet," check back later.
 
 ## Common workflows
 
@@ -78,8 +94,12 @@ Click any work order — from Work Orders or Schedule — to see:
     Open **Work Orders**, find the month you need, and click into each completed order for per-vehicle services and pricing. These tie back to the line items on your invoice.
   </Accordion>
 
+  <Accordion title="Adding or fixing a PO number after submitting">
+    Open the order from **Work Orders**, update the **Purchase order** box, and click **Save**. The new PO shows in the **PO #** column. You can update **Notes** the same way.
+  </Accordion>
+
   <Accordion title="Investigating a complaint about a specific wash">
-    Find the order in **Work Orders** by date and facility, then open the result to see which vehicles were serviced, what services they received, and any pictures on the order. If something looks off, contact your account team with the work order number.
+    Find the order in **Work Orders** by date and facility, then open the result to see which vehicles were serviced, what services they received, and any pictures on the order, including FleetClean pictures. If something looks off, contact your account team with the work order number.
   </Accordion>
 </AccordionGroup>
 
