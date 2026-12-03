@@ -46,11 +46,11 @@ Click any row to see what happened. In the Incidents view, the **left and right 
 
 ### Decline path
 
-At the top is a **decline path**: a one-line summary of the most likely cause (for example *Insufficient Funds*, *Merchant declined*, or *Authorized, then flagged*), then the three places a swipe can be stopped:
+At the top is a **decline path**: a one-line summary of the most likely cause (for example *Insufficient Funds*, *Declined for incorrect PIN*, *Declined by a merchant spend rule*, *Merchant declined*, or *Authorized, then flagged*), then the three places a swipe can be stopped:
 
 1. **Merchant** — the store, its reported category, and the amount requested.
-2. **Bank** — the card issuer's decision. Insufficient-funds declines show here.
-3. **Rynse rules** — your card's categories, schedule, and spend limits.
+2. **Bank** — the card issuer's decision. Insufficient-funds and incorrect-PIN declines show here.
+3. **Rynse rules** — your card's categories, merchant allow/block lists, schedule, and spend limits.
 
 Each stage is marked **Passed**, **Declined here**, **Not the cause**, or **Enforced the decline** (the bank stopped the charge because of one of your Rynse rules).
 
@@ -83,6 +83,12 @@ If an incident looks unfamiliar, it's probably one of these.
 <AccordionGroup>
   <Accordion title="Driver tried to buy gas with a wash-only card">
     Merchant category is **Automated Fuel Dispenser** with an unusually high requested amount — pumps auto-authorize around $200 to hold against a fill-up. (The message may read as a PIN failure even though the category is the real reason.) Remind the driver the wash card isn't for fuel and point them to the car-wash locations map. To add fuel to this card, contact your account team.
+  </Accordion>
+  <Accordion title="Driver entered the wrong PIN">
+    The decline path reads **Declined for incorrect PIN**, with the **Bank** stage marked **Declined here**. This usually happens at the pump, where the terminal asks for a PIN. Check the driver has the right PIN for this card, then have them try again.
+  </Accordion>
+  <Accordion title="Merchant isn't allowed on this card">
+    The decline path reads **Declined by a merchant spend rule**: a [merchant allow or block list](/rynse-web/spend-controls) on the card stopped this merchant. If it was a legitimate wash, email `support@gorynse.com` to allow that merchant.
   </Accordion>
   <Accordion title="Driver tried to use the card at a non-wash retailer">
     Merchant category is something like General Retail, Department Store, or Convenience Store — the card is approved for car-wash categories, not retail. This is the card doing its job; confirm the swipe was non-wash, reinforce the rules, nothing to fix.
