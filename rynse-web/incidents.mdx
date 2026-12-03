@@ -15,15 +15,16 @@ icon: "triangle-exclamation"
   Incidents only shows declines that reached the payment processor. If the terminal couldn't accept the card at all — communication error, unsupported card type, or a swipe rejected before it left the terminal — it won't appear here.
 </Note>
 
-A decline almost always falls into one of three buckets:
+Most declines fall into one of these buckets:
 
-- **Unapproved merchant category** — e.g. buying gas with a wash-only card.
+- **Merchant or category not allowed** — e.g. buying gas with a wash-only card, or a merchant your [allow/block list](/rynse-web/spend-controls) excludes.
 - **A spend cap or limit was hit** — over the monthly limit or per-transaction ceiling.
 - **A card schedule blocked it** — used outside its allowed days or times.
+- **Incorrect PIN** — usually at an automated fuel dispenser (pay at the pump).
 
 ## Page controls
 
-- **Incidents / All Declines.** *Incidents* (default) shows declines flagged by a Rynse rule (category, schedule, or spend) — the actionable ones. *All Declines* adds every other declined swipe, including issuer-level ones (insufficient funds, bad PIN, terminal errors). Both views show the **Merchant Category**.
+- **Incidents / All Declines.** *Incidents* (default) shows the declines you can act on: a Rynse rule (merchant, category, schedule, or spend limit), an incorrect PIN, insufficient funds, or the merchant declining. *All Declines* adds every other declined swipe, such as a frozen or closed card, a wrong security code, or a terminal error. Both views show the **Merchant Category**.
 - **Date range.** Start and end dates, defaulting to the current month. Your selection is saved in the page address, so you can bookmark or share a window.
 
 ## The table
@@ -32,7 +33,7 @@ A decline almost always falls into one of three buckets:
 | --- | --- |
 | **Date** | When the swipe happened, to the minute |
 | **Type** | **Declined** (blocked) or **Auth** (authorized but flagged). Hover **Declined** to see the [decline path](#decline-path) without opening the row |
-| **Message** | The reason — merchant category not allowed, spend rule exceeded, outside schedule |
+| **Message** | The reason — merchant or category not allowed, spend rule exceeded, outside schedule, incorrect PIN |
 | **Requested** | Amount the merchant asked to authorize |
 | **Approved** | Amount actually approved (usually $0.00 for a decline) |
 | **Last 4** | Last four digits of the card used |
@@ -85,10 +86,10 @@ If an incident looks unfamiliar, it's probably one of these.
     Merchant category is **Automated Fuel Dispenser** with an unusually high requested amount — pumps auto-authorize around $200 to hold against a fill-up. (The message may read as a PIN failure even though the category is the real reason.) Remind the driver the wash card isn't for fuel and point them to the car-wash locations map. To add fuel to this card, contact your account team.
   </Accordion>
   <Accordion title="Driver entered the wrong PIN">
-    The decline path reads **Declined for incorrect PIN**, with the **Bank** stage marked **Declined here**. This usually happens at the pump, where the terminal asks for a PIN. Check the driver has the right PIN for this card, then have them try again.
+    The decline path reads **Declined for incorrect PIN**, with the **Bank** stage marked **Declined here**. This usually happens at an automated fuel dispenser (pay at the pump). Check that the driver has the right PIN for this card, then have them try again. If the card isn't meant for fuel, see the wash-only case above.
   </Accordion>
   <Accordion title="Merchant isn't allowed on this card">
-    The decline path reads **Declined by a merchant spend rule**: a [merchant allow or block list](/rynse-web/spend-controls) on the card stopped this merchant. If it was a legitimate wash, email `support@gorynse.com` to allow that merchant.
+    The decline path reads **Declined by a merchant spend rule**: the card's [merchant allow or block list](/rynse-web/spend-controls) stopped this merchant, so the rule did its job. If it was a legitimate wash, email `support@gorynse.com` to allow that merchant.
   </Accordion>
   <Accordion title="Driver tried to use the card at a non-wash retailer">
     Merchant category is something like General Retail, Department Store, or Convenience Store — the card is approved for car-wash categories, not retail. This is the card doing its job; confirm the swipe was non-wash, reinforce the rules, nothing to fix.
@@ -111,6 +112,11 @@ If an incident looks unfamiliar, it's probably one of these.
 
 You don't have to remember to check this tab. Turn on **Settings → Incident notifications** to get an email whenever a Rynse card is declined, so you can act the same day instead of waiting for a check-in.
 
+The email says why the card was declined, with the merchant, amount, time, vehicle, card last 4, and facility, so you can often act without opening the dashboard.
+
+- **One email per card per hour.** If a driver retries the same card several times, you get one email, not one per swipe. Every decline still shows on this tab.
+- **Facility users are included.** Teammates with [Facility access](/rynse-web/users#organization-vs-facility-access) get emails for their facility's cards, as long as they have Incident turned on.
+
 <Tip>
   Notifications are per user — each fleet manager enables Incident alerts on their own profile.
 </Tip>
@@ -125,7 +131,7 @@ You don't have to remember to check this tab. Turn on **Settings → Incident no
     Set the date range to the quarter and scan the **Merchant Category** column. If one category (especially Automated Fuel Dispenser) dominates, you have a driver-education or scope problem. If one **Merchant** keeps appearing, that vendor's terminal is likely misclassified.
   </Accordion>
   <Accordion title="Confirm a decline you can't find under Incidents">
-    Switch to **All Declines** to see swipes that didn't trip a Rynse rule (wrong PIN, terminal errors). If it's on neither view, it never reached the payment processor — likely an unsupported card type, a terminal that couldn't connect, or a different card. Confirm with the driver where the swipe was attempted.
+    Switch to **All Declines** to see swipes that didn't trip a Rynse rule (frozen or closed card, terminal errors). If it's on neither view, it never reached the payment processor — likely an unsupported card type, a terminal that couldn't connect, or a different card. Confirm with the driver where the swipe was attempted.
   </Accordion>
   <Accordion title="Decide whether to greenlight a misclassified merchant">
     Open the incident and confirm in **Transaction Details** that the merchant is genuinely a car wash. Email `support@gorynse.com` to allow that merchant. Trade-off: greenlighting allows any spend there within your existing category and dollar policies, so only do it for locations you trust.
