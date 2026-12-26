@@ -5,7 +5,7 @@ description: "How on-site washing works for your fleet — what you request, wha
 icon: "spray-can-sparkles"
 ---
 
-Mobile Wash brings the wash to your fleet. Instead of sending vehicles through a tunnel, a vendor sends a crew to your facility, washes the vehicles you've listed, and the work order appears in [app.gorynse.com](https://app.gorynse.com) once it's processed.
+Mobile Wash brings the wash to your fleet. Instead of sending vehicles through a tunnel, a vendor sends a crew to your facility, washes the vehicles you've listed, and the completed work order appears in [app.gorynse.com](https://app.gorynse.com) once it's processed.
 
 **Quick overview (~30 seconds)**
 
@@ -17,7 +17,7 @@ The five touchpoints you see and act on. Everything in between is handled by Ryn
 
 <Steps>
   <Step title="Submit request" icon="paper-plane">
-    Open **Mobile Wash → Work Orders** and create a request: facility, vehicles, services, date window, notes.
+    Open **Mobile Wash → Work Orders**, click **Request Mobile Wash**, and fill in: facility, vehicles, services, date window, notes.
   </Step>
   <Step title="Scheduled" icon="handshake">
     Nothing on your end — Rynse coordinates with the vendor and notifies you once a date is locked in.
@@ -63,19 +63,28 @@ The Mobile Wash menu has two tabs:
     Calendar of upcoming visits, active work orders, and completed washes. The fastest way to see when your next wash is and which facilities are covered.
   </Card>
   <Card title="Work Orders" icon="clipboard-list" href="/mobile-wash/tracking-work-orders">
-    The list of work orders for your organization, and where you create a new request.
+    Your wash requests and work orders, and where you create a new request.
   </Card>
 </CardGroup>
 
-## Work order labels you'll see
+## Labels you'll see
 
-Every work order has a **status** (the overall phase) and a **state** (the vendor's current step).
+A **request** is what you ask for. A **work order** is the wash itself. Each has its own status.
 
-**Status**
+**Request status**
 
 | Label | What it means |
 | --- | --- |
-| Requested | You submitted the order. Waiting for Rynse to match a vendor. |
+| Requested | You submitted it. A wash isn't scheduled yet. |
+| Scheduled | The wash is on the schedule. |
+| Completed | The request is done. |
+
+**Work order status**
+
+Every work order has a **status** (the overall phase) and a **state** (the vendor's current step).
+
+| Label | What it means |
+| --- | --- |
 | Active | The vendor has the work and it's in motion. |
 | Completed | All vehicles were serviced. |
 | Cancelled | The order was cancelled before completion. |
