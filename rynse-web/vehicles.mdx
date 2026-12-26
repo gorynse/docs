@@ -8,7 +8,7 @@ icon: "car"
 The **Organization → Vehicles** page at [app.gorynse.com](https://app.gorynse.com) is the source of truth for which vehicles are enrolled in your program. Use it to confirm what's in the fleet, spot vehicles missing a card, and check what each vehicle is approved to spend on.
 
 <Info>
-  **Most changes go through Rynse** — archiving a vehicle, swapping a card between vehicles, ordering new cards, and changing memberships. See [Asking us to make changes](#asking-us-to-make-changes). A few things you can do yourself: edit a vehicle's **External ID** (click its row), [move vehicles to another facility](#changing-a-vehicles-facility), [freeze or close cards](#actions-you-can-take-from-this-page), and add a vehicle while [requesting a mobile wash](/mobile-wash/requesting-a-wash).
+  **Most changes go through Rynse** — archiving a vehicle, swapping a card between vehicles, ordering new cards, and changing memberships. See [Asking us to make changes](#asking-us-to-make-changes). A few things you can do yourself: edit a vehicle's **External ID** (click its row), [move vehicles to another facility](#changing-a-vehicles-facility), [freeze or close cards](#actions-you-can-take-from-this-page), [request a detail](#requesting-a-detail-for-a-vehicle) if your program includes it, and add a vehicle while [requesting a mobile wash](/mobile-wash/requesting-a-wash).
 </Info>
 
 ## How it's organized
@@ -53,14 +53,14 @@ Hover the Spend Policy column for the rules on a card. A **padlock** means spend
 
 - **Policy** — the named spend policy and its rules (per-transaction cap, monthly cap, allowed merchants)
 - **Organization Rules** — rules that apply across your whole organization
-- **Merchant Rules** — approved spend categories (Car Wash, Fuel Gas, EV Charging, Preventative Maintenance)
+- **Merchant Rules** — approved spend categories (Car Wash, Fuel Gas, EV Charging, Preventative Maintenance). A category is lit when it's switched on for that card, or when the card's policy or an organization-wide rule allows it. Red means it isn't allowed.
 - **Schedule** — any time-of-day or day-of-week restrictions
 
 See [Spend Controls](/rynse-web/spend-controls) for what each rule does.
 
 ### Services
 
-Icons show the wash programs a vehicle is enrolled in: **pay-as-you-go** (pay per wash), **unlimited** (flat monthly fee, unlimited washes at that vendor — charged only in months the vehicle actually washes), and **mobile wash** (on-site washes brought to your facility — see [Mobile Wash](/mobile-wash/overview)). Hover an icon for the vendors covered; a dash (`-`) means no wash program. A **snowflake** marks a frozen card.
+Icons show the wash programs a vehicle is enrolled in: **pay-as-you-go** (pay per wash), **unlimited** (flat monthly fee, unlimited washes at that vendor — charged only in months the vehicle actually washes), and **mobile wash** (on-site washes brought to your facility — see [Mobile Wash](/mobile-wash/overview)). Hover an icon for the vendors covered; a dash (`-`) means no wash program. A **snowflake** marks a frozen card. A **sparkle** means a detail is allocated and waiting for the vehicle's next car wash visit. Hover it to see who requested it, when, and any note. See [Requesting a detail for a vehicle](#requesting-a-detail-for-a-vehicle).
 
 ### Duplicate license plate warnings
 
@@ -160,6 +160,28 @@ Your ticks stay put when you search the table. Search for one vehicle, tick it, 
     Rynse shows each matching vehicle with an active card, plus anything it couldn't find or that has no card. Check the list, then confirm to close them all.
   </Step>
 </Steps>
+
+## Requesting a detail for a vehicle
+
+If detailing is part of your program, you can allocate one detail to a vehicle yourself. The car wash can then complete it on the vehicle's next visit.
+
+<Steps>
+  <Step title="Open the vehicle">
+    On **Organization → Vehicles**, click the vehicle's row and find the **Detail Allocation** section.
+  </Step>
+  <Step title="Click Request Detail">
+    Add an optional note for the car wash (up to 500 characters), then click **Request Detail**.
+  </Step>
+</Steps>
+
+The section then shows **Detail allocated**, with who requested it, when, and your note. The detail stays allocated until the car wash uses it or you cancel it. One detail can be allocated to a vehicle at a time.
+
+- **Changed your mind?** Click **Cancel**, then **Cancel Detail**. You can request another one later.
+- **After the detail is done**, the section shows **Detail completed** with the date and car wash. Click **Request Another Detail** to allocate a new one.
+
+<Note>
+  **Don't see Detail Allocation?** It only appears when detailing is turned on for your organization. If you see "Details aren't available for this vehicle at its car wash," the vehicle's car wash doesn't offer it. Email `support@gorynse.com` with questions about either.
+</Note>
 
 ## Changing a vehicle's facility
 
